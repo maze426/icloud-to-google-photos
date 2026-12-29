@@ -94,3 +94,7 @@ python -m pytest
 ```
 
 The tests use fake Apple and Google responses, so they need no accounts.
+
+## License
+
+[MIT](LICENSE)
