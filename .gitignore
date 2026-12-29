@@ -1,0 +1,10 @@
+client_secret.json
+*.db
+*.env
+.env
+icloud_download/
+*.pyc
+__pycache__/
+.pytest_cache/
+token.json
+.venv/

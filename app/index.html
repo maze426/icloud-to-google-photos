@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>iCloud album → Google Photos</title>
+  <link rel="stylesheet" href="/album-copy/static/style.css?v=3">
+</head>
+<body data-signed-in="{{SIGNED_IN}}" data-sync="{{SYNC}}">
+<main>
+  <header>
+    <h1>iCloud album → Google Photos</h1>
+    <p class="lead">Copies every photo and video from an iCloud shared album into a new Google Photos album with the same name, at full quality.</p>
+  </header>
+
+  <p class="flash" id="flash" role="alert">{{FLASH}}</p>
+
+  <section class="card" id="step-google">
+    <div class="num">1</div>
+    <div class="body">
+      <h2>Connect your Google account</h2>
+      <p class="hint">The photos go into the Google account you sign in with. The tool can only add photos — it can't see or delete anything. Your sign-in is forgotten as soon as the copy finishes, unless you choose to keep adding new photos — then it's kept (encrypted) until that ends.</p>
+      <p class="hint">Google will warn that it <b>hasn’t verified this app</b> — that’s expected for this private tool. Tap <b>Continue</b>, then leave the Google Photos box ticked.</p>
+      <div class="auth">{{AUTH}}</div>
+    </div>
+  </section>
+
+  <section class="card" id="step-link">
+    <div class="num">2</div>
+    <div class="body">
+      <h2>Paste the iCloud shared album link</h2>
+      <p class="hint">In the Photos app on iPhone: open the shared album → tap the people icon → turn on <b>Public Website</b> → <b>Share Link</b>. Albums up to {{LIMIT}}.</p>
+      <form id="form">
+        <input id="link" type="url" inputmode="url" autocomplete="off" placeholder="https://www.icloud.com/sharedalbum/#B0… or photos.icloud.com/shared/album/…" required>
+        <button id="start" type="submit">Start copying</button>
+        <div class="opt" id="sync-opt" hidden>
+          <label for="sync-days">Keep adding new photos</label>
+          <select id="sync-days">
+            <option value="0" selected>Off</option>
+            <option value="1">For 1 day</option>
+            <option value="3">For 3 days</option>
+            <option value="7">For 7 days</option>
+          </select>
+          <p class="hint">The server checks the iCloud album about once an hour and adds anything new to the same Google Photos album. Deleting from iCloud doesn't delete from Google Photos.</p>
+        </div>
+      </form>
+      <p class="error" id="form-error" role="alert"></p>
+    </div>
+  </section>
+
+  <section class="card" id="step-progress" hidden aria-live="polite">
+    <div class="num">3</div>
+    <div class="body">
+      <h2 id="job-title">Copying…</h2>
+      <p class="status" id="job-status"></p>
+      <div class="bar-label"><span>Downloaded from iCloud</span><span id="dl-text"></span></div>
+      <div class="bar"><div id="dl-bar"></div></div>
+      <div class="bar-label"><span>Uploaded to Google Photos</span><span id="up-text"></span></div>
+      <div class="bar"><div id="up-bar"></div></div>
+      <p class="error" id="job-error" role="alert"></p>
+      <p class="warn" id="job-skipped"></p>
+      <p class="warn" id="sync-note"></p>
+      <div class="done" id="job-done" hidden>
+        <a class="button" id="album-link" target="_blank" rel="noopener">Open the album in Google Photos</a>
+        <p>To share it, open the album and tap <b>Share</b>. Google no longer lets apps share albums, so this last step is yours.</p>
+        <p class="watching" id="watching" hidden></p>
+        <button class="ghost" id="again" type="button">Copy another album</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="card" id="step-syncs" hidden>
+    <div class="body">
+      <h2>Albums being kept up to date</h2>
+      <ul class="syncs" id="sync-list"></ul>
+    </div>
+  </section>
+</main>
+<script src="/album-copy/static/app.js?v=3"></script>
+</body>
+</html>
